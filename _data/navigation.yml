@@ -1,22 +1,13 @@
-# The following is the order of the links in the header of the website.
-# Adjusting this file will update your site's top navigation bar.
 
 main:
   - title: "About"
-    url: /about/
+    url: /
 
- # - title: "Research"
- #   url: /research/
+  - title: "Research"
+    url: /research/
 
   - title: "Publications"
     url: /publications/
-
-  # Hidden for now — restore by uncommenting below and setting published: true in each page file
-  # - title: "Coursework"
-  #   url: /coursework/
-  #
-  # - title: "Dissertation Plans"
-  #   url: /dissertation-plans/
 
   - title: "CV"
     url: /cv/

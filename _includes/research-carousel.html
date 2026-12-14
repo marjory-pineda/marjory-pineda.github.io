@@ -1,0 +1,39 @@
+{% assign carousel_images = include.images | split: "," %}
+
+<div class="research-carousel"
+     role="region"
+     aria-label="{{ include.label | escape }}">
+
+  <div class="carousel-viewport">
+
+    {% for image in carousel_images %}
+
+      <img
+        class="carousel-slide"
+        src="{{ image | strip | prepend: '/images/' | relative_url }}"
+        alt="{{ include.label | escape }} — image {{ forloop.index }}"
+        {% unless forloop.first %}hidden{% endunless %}
+        {% unless forloop.first %}loading="lazy"{% endunless %}
+      >
+
+    {% endfor %}
+
+    <button type="button"
+            class="carousel-arrow carousel-prev"
+            aria-label="Previous image">
+      &#10094;
+    </button>
+
+    <button type="button"
+            class="carousel-arrow carousel-next"
+            aria-label="Next image">
+      &#10095;
+    </button>
+
+  </div>
+
+  <div class="carousel-counter" aria-live="polite">
+    1 / {{ carousel_images.size }}
+  </div>
+
+</div>
