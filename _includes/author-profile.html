@@ -1,8 +1,16 @@
 {% include base_path %}
 
 {% if page.author and site.data.authors[page.author] %}
-  {% assign author = site.data.authors[page.author] %}{% else %}{% assign author = site.author %}
+  {% assign author = site.data.authors[page.author] %}
+{% else %}
+  {% assign author = site.author %}
 {% endif %}
+
+{% if page.permalink == "/publications/" %}
+
+  {% include portfolio-profile.html %}
+
+{% else %}
 
 <div itemscope itemtype="http://schema.org/Person">
 
@@ -168,3 +176,4 @@
     </ul>
   </div>
 </div>
+{% endif %}
